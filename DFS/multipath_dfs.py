@@ -56,7 +56,8 @@ def plot_tree(graph, dfs_order, paths):
     pos = hierarchy_pos(graph, 'A')
     plt.figure(figsize=(10, 6))
 
-    path_colors = ['#27ae60', '#e67e22', '#8e44ad', '#f1c40f', '#e74c3c', '#1abc9c']  # Multiple path colors
+    # path_colors = ['#27ae60', '#e67e22', '#8e44ad', '#f1c40f', '#e74c3c', '#1abc9c']  # Multiple path colors
+    path_colors = [ '#1abc9c']  # Mul
 
     # Draw edges
     for node, neighbors in graph.items():
@@ -91,21 +92,23 @@ def plot_tree(graph, dfs_order, paths):
 
 
 # Example graph
+
 graph = {
     'A': ['B', 'C'],
     'B': ['D', 'E'],
-    'C': ['F'],
+    'C': ['F','G'],
     'D': [],
-    'E': ['G'],
+    'E': ['H'],
     'F': [],
-    'G': []
+    'G': [],
+    'H':[],
 }
 
 dfs_order = dfs(graph, 'A')
 print("DFS Traversal Order:", dfs_order)
 
 # Multiple goals
-goals = ['G', 'F', 'D']
+goals = ['G', 'F', 'D', 'H']
 paths = [shortest_path(graph, 'A', goal) for goal in goals if shortest_path(graph, 'A', goal)]
 
 print("Paths for goals:", paths)
